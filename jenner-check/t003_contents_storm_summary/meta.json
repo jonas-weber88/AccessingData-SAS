@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_contents_storm_summary",
+  "source_file": "UnderstandingSasData.sas",
+  "source_blob_sha": "f4904ffe8f44dc9dab676c054bacc201781330b9",
+  "source_commit": "74b0e13d387df5c80cc3f0135af14d7d960186ef",
+  "notes": "PROC CONTENTS descriptor of storm_summary; autoexec builds a 4-row WORK.STORM_SUMMARY and data= points at it"
+}

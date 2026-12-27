@@ -1,0 +1,60 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          filename trafsrc "%sysfunc(pathname(work))/np_traffic.csv";
+3          data _null_;
+4            file trafsrc;
+5            put 'ParkName,TrafficCounter,Year,Count';
+6            put 'Acadia National Park,Acadia Entrance Station Number One,2019,120345';
+7            put 'Yellowstone National Park,West Entrance Station Tollbooth,2019,98000';
+8            put 'Grand Canyon National Park,South Rim Visitor Center Gate,2018,77000';
+9          run;
+NOTE: Writing to fileref trafsrc (/tmp/work/r_48e12a7401614810b9ecb9aa26609f5a/work/7a44b295-7a15-489b-ba6c-11455f3cd1eb/np_traffic.csv)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+10
+11         proc import datafile="%sysfunc(pathname(work))/np_traffic.csv"
+12                     dbms=csv
+13                     out=traffic
+14                     replace;
+15         run;
+3 rows created in WORK.TRAFFIC from /tmp/work/r_48e12a7401614810b9ecb9aa26609f5a/work/7a44b295-7a15-489b-ba6c-11455f3cd1eb/np_traffic.csv.
+NOTE: WORK.TRAFFIC data set was successfully created.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16
+17         proc contents data=traffic;
+18         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+19
+20         proc import datafile="%sysfunc(pathname(work))/np_traffic.csv"
+21                     dbms=csv
+22                     out=traffic
+23                     replace;
+24             guessingrows=max;
+25         run;
+3 rows created in WORK.TRAFFIC from /tmp/work/r_48e12a7401614810b9ecb9aa26609f5a/work/7a44b295-7a15-489b-ba6c-11455f3cd1eb/np_traffic.csv.
+NOTE: WORK.TRAFFIC data set was successfully created.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26
+27         proc contents data=traffic;
+28         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,41 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          filename dmgsrc "%sysfunc(pathname(work))/storm_damage.tab";
+3          data _null_;
+4            file dmgsrc;
+5            put 'Event' '09'x 'Date' '09'x 'Cost' '09'x 'Fatalities';
+6            put 'Hurricane A' '09'x '2016-09-01' '09'x '1200000' '09'x '3';
+7            put 'Tropical Storm B' '09'x '2017-06-14' '09'x '85000' '09'x '0';
+8            put 'Hurricane C' '09'x '2018-10-10' '09'x '4300000' '09'x '12';
+9          run;
+NOTE: Writing to fileref dmgsrc (/tmp/work/r_38cec482664945e387c223d45d67716d/work/880b2839-3272-4058-80fc-94f5c121f76e/storm_damage.tab)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+10
+11         *  1);
+12         options validvarname=v7;
+NOTE: Option VALIDVARNAME changed to V7.
+13
+14         *  4);
+15         libname pg1 base "%sysfunc(pathname(work))";
+NOTE: Libref PG1 refers to the same physical library as WORK.
+NOTE: Libref PG1 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_38cec482664945e387c223d45d67716d/work/880b2839-3272-4058-80fc-94f5c121f76e
+16
+17         *  5);
+18         proc import datafile="%sysfunc(pathname(work))/storm_damage.tab"
+19                     dbms=tab
+20                     out=storm_damage replace;
+21         run;
+3 rows created in WORK.STORM_DAMAGE from /tmp/work/r_38cec482664945e387c223d45d67716d/work/880b2839-3272-4058-80fc-94f5c121f76e/storm_damage.tab.
+NOTE: WORK.STORM_DAMAGE data set was successfully created.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

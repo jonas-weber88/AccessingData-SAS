@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-27T06:44:34.768765Z",
+  "_captured_run_id": "r_38cec482664945e387c223d45d67716d",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Option VALIDVARNAME changed to V7.",
+    "NOTE: WORK.STORM_DAMAGE data set was successfully created."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

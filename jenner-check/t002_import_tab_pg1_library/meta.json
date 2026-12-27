@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_import_tab_pg1_library",
+  "source_file": "aceesing-importing-data.sas",
+  "source_blob_sha": "f31e0a450183b443c1f5fde15f2b64d18e671450",
+  "source_commit": "74b0e13d387df5c80cc3f0135af14d7d960186ef",
+  "notes": "validvarname option, LIBNAME PG1 and PROC IMPORT of storm_damage.tab; autoexec writes a 3-row tab file to WORK, paths point at WORK; the XLSX libname steps are not included"
+}

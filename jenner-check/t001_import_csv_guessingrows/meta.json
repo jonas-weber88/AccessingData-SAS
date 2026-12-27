@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_import_csv_guessingrows",
+  "source_file": "ImportExcel-CSV.sas",
+  "source_blob_sha": "f0f74f087bdb26e5e086472e2aecf81deec48b73",
+  "source_commit": "74b0e13d387df5c80cc3f0135af14d7d960186ef",
+  "notes": "PROC IMPORT of np_traffic.csv without and with guessingrows=max, each followed by PROC CONTENTS; autoexec writes a 3-row sample CSV to WORK and the datafile path points there"
+}
